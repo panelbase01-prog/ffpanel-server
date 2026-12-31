@@ -1,40 +1,59 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FF Panel Admin</title>
+<title>VYRO CHEATS PREMIUM — Admin</title>
 <style>
-body{font-family:sans-serif;padding:16px;background:#111;color:#eee}
-input,textarea,button,select{padding:8px;margin:4px 0;background:#222;color:#eee;border:1px solid #444;border-radius:6px}
-button{cursor:pointer;background:#2a6}
-pre{background:#000;padding:8px;overflow:auto;max-height:220px;border-radius:6px}
-h2{margin-top:24px;border-bottom:1px solid #333;padding-bottom:4px}
+body{font-family:sans-serif;padding:16px;background:#0b0d10;color:#e8e8e8;max-width:900px;margin:auto}
+.header{display:flex;align-items:center;gap:14px;margin-bottom:20px;border-bottom:1px solid #222;padding-bottom:16px}
+.header img{width:72px;height:72px;border-radius:16px;border:2px solid #0ff;object-fit:cover;background:#000}
+.header h1{margin:0;font-size:22px;letter-spacing:1px}
+.header p{margin:4px 0 0;color:#888;font-size:12px}
+input,textarea,button,select{padding:8px;margin:4px 0;background:#151a20;color:#eee;border:1px solid #2a323c;border-radius:6px;width:100%;box-sizing:border-box}
+button{cursor:pointer;background:#00b894;border:none;color:#000;font-weight:bold;padding:10px}
+button:active{opacity:.8}
+pre{background:#000;padding:10px;overflow:auto;max-height:240px;border-radius:6px;border:1px solid #222;font-size:12px}
+h2{margin-top:24px;border-bottom:1px solid #222;padding-bottom:6px;font-size:16px;color:#0ff}
+label{display:block;margin-top:8px;font-size:13px;color:#aaa}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
 </style></head><body>
-<h1>FF Panel Admin</h1>
-<label>Admin password<br><input id="pw" type="password" style="width:100%"></label>
+
+<div class="header">
+  <img id="logo" src="https://i.ibb.co/hJhmrGvZ/43cf02dac014.png" alt="VYRO">
+  <div>
+    <h1>VYRO CHEATS PREMIUM</h1>
+    <p>Admin Control Panel</p>
+  </div>
+</div>
+
+<label>Admin password</label>
+<input id="pw" type="password" placeholder="admin password">
 
 <h2>Generate keys</h2>
-<select id="hrs">
-  <option value="1">1 hour</option>
-  <option value="6">6 hours</option>
-  <option value="24">24 hours</option>
-  <option value="168">7 days</option>
-  <option value="720">30 days</option>
-</select>
-<input id="cnt" type="number" value="1" min="1" max="50">
-<input id="note" placeholder="note (buyer telegram)">
-<button onclick="gen()">Generate</button>
+<div class="row">
+  <select id="hrs">
+    <option value="1">1 hour</option>
+    <option value="6">6 hours</option>
+    <option value="24">24 hours</option>
+    <option value="168">7 days</option>
+    <option value="720">30 days</option>
+  </select>
+  <input id="cnt" type="number" value="1" min="1" max="50" placeholder="count">
+</div>
+<input id="note" placeholder="note (buyer telegram / name)">
+<button onclick="gen()">Generate Keys</button>
 <pre id="keys">—</pre>
 
 <h2>Keys list</h2>
-<button onclick="list()">Refresh</button>
+<button onclick="list()">Refresh Keys</button>
 
 <h2>Maintenance mode</h2>
-<label><input id="maint" type="checkbox"> ON — users see "Update in progress"</label><br>
-<input id="mmsg" placeholder="message (e.g. OB57 update in progress)" style="width:100%">
-<button onclick="setMaint()">Apply</button>
+<label><input id="maint" type="checkbox" style="width:auto"> ON — users see "Update in progress"</label>
+<input id="mmsg" placeholder="message (e.g. OB57 update in progress)">
+<button onclick="setMaint()">Apply Maintenance</button>
 
 <h2>Push new offsets</h2>
-<textarea id="offs" rows="14" style="width:100%" placeholder='{"Head":"0x458","IsDead":"0x50","CurrentMatchGame":"0x8"}'></textarea>
-<button onclick="pushOff()">Publish offsets (auto turns OFF maintenance)</button>
+<textarea id="offs" rows="14" placeholder='{"CurrentMatchGame":"0x8","MatchGame_m_Match":"0x90","MatchGame_m_ReplicationEntitis":"0xC8"}'></textarea>
+<button onclick="pushOff()">Publish Offsets (auto turns OFF maintenance)</button>
 
 <h2>Log</h2>
 <pre id="log">—</pre>
