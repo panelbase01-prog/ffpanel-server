@@ -1,0 +1,64 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FF Panel Admin</title>
+<style>
+body{font-family:sans-serif;padding:16px;background:#111;color:#eee}
+input,textarea,button,select{padding:8px;margin:4px 0;background:#222;color:#eee;border:1px solid #444;border-radius:6px}
+button{cursor:pointer;background:#2a6}
+pre{background:#000;padding:8px;overflow:auto;max-height:220px;border-radius:6px}
+h2{margin-top:24px;border-bottom:1px solid #333;padding-bottom:4px}
+</style></head><body>
+<h1>FF Panel Admin</h1>
+<label>Admin password<br><input id="pw" type="password" style="width:100%"></label>
+
+<h2>Generate keys</h2>
+<select id="hrs">
+  <option value="1">1 hour</option>
+  <option value="6">6 hours</option>
+  <option value="24">24 hours</option>
+  <option value="168">7 days</option>
+  <option value="720">30 days</option>
+</select>
+<input id="cnt" type="number" value="1" min="1" max="50">
+<input id="note" placeholder="note (buyer telegram)">
+<button onclick="gen()">Generate</button>
+<pre id="keys">—</pre>
+
+<h2>Keys list</h2>
+<button onclick="list()">Refresh</button>
+
+<h2>Maintenance mode</h2>
+<label><input id="maint" type="checkbox"> ON — users see "Update in progress"</label><br>
+<input id="mmsg" placeholder="message (e.g. OB57 update in progress)" style="width:100%">
+<button onclick="setMaint()">Apply</button>
+
+<h2>Push new offsets</h2>
+<textarea id="offs" rows="14" style="width:100%" placeholder='{"Head":"0x458","IsDead":"0x50","CurrentMatchGame":"0x8"}'></textarea>
+<button onclick="pushOff()">Publish offsets (auto turns OFF maintenance)</button>
+
+<h2>Log</h2>
+<pre id="log">—</pre>
+
+<script>
+const $=id=>document.getElementById(id), pw=()=>$('pw').value;
+async function api(path,body){
+  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({admin_pass:pw(),...body})});
+  const t=await r.text(); $('log').innerText=t; try{return JSON.parse(t)}catch{return null}
+}
+async function gen(){
+  const o=await api('/admin/generate',{hours:+$('hrs').value,count:+$('cnt').value,note:$('note').value});
+  if(o?.keys) $('keys').innerText=o.keys.join('\n');
+}
+async function list(){
+  const r=await fetch('/admin/list',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({admin_pass:pw()})});
+  $('keys').innerText=await r.text();
+}
+async function setMaint(){ await api('/admin/maintenance',{on:$('maint').checked,msg:$('mmsg').value}); }
+async function pushOff(){
+  let o; try{o=JSON.parse($('offs').value)}catch(e){alert('Invalid JSON: '+e.message);return}
+  await api('/admin/offsets',{offsets:o});
+}
+</script>
+</body></html>
