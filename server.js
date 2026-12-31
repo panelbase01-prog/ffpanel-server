@@ -40,7 +40,7 @@ app.post('/admin/generate', async (req, res) => {
   if (admin_pass !== ADMIN_SECRET) return res.status(403).json({ error: 'forbidden' });
   const keys = [];
   for (let i = 0; i < count; i++) {
-    const key = 'FFK-' + crypto.randomBytes(4).toString('hex').toUpperCase();
+    const key = 'VYRO-' + crypto.randomBytes(4).toString('hex').toUpperCase();
     await licenses.doc(key).set({
       license_key: key, duration_hours: hours, created_at: Math.floor(Date.now()/1000),
       activated_at: null, expires_at: null, hwid: null, status: 'unused', note
